@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Google ADK independent agent workflows</title>
+  <desc id="description">A user chooses one of four independent ADK agents. Each agent connects to its own tools or integrations and returns a response; agents do not hand off to each other.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #526176; }
+      .head { font-size: 18px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; fill: #526176; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .user { fill: #e8f1ff; stroke: #8db4f5; stroke-width: 2; rx: 16; }
+      .adk { fill: #eef2ff; stroke: #818cf8; stroke-width: 2; rx: 16; }
+      .cafe { fill: #fff7ed; stroke: #fb923c; stroke-width: 2; rx: 12; }
+      .mcp { fill: #f0fdf4; stroke: #4ade80; stroke-width: 2; rx: 12; }
+      .tavily { fill: #fdf2f8; stroke: #f472b6; stroke-width: 2; rx: 12; }
+      .clock { fill: #f0f9ff; stroke: #38bdf8; stroke-width: 2; rx: 12; }
+      .line { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 7; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">Four independent Google ADK agents</text>
+  <text x="600" y="82" text-anchor="middle" class="subtitle">Choose an agent for a request; each follows its own tool workflow.</text>
+
+  <rect x="440" y="112" width="320" height="64" class="user"/>
+  <text x="600" y="140" text-anchor="middle" class="head">User request</text>
+  <text x="600" y="161" text-anchor="middle" class="small">Choose one agent (no agent-to-agent hand-off)</text>
+
+  <rect x="495" y="207" width="210" height="58" class="adk"/>
+  <text x="600" y="243" text-anchor="middle" class="head">ADK runner</text>
+  <path d="M600 176 V207" class="line"/>
+
+  <path d="M600 265 V287 H150 V314" class="line"/>
+  <path d="M600 287 H450 V314" class="line"/>
+  <path d="M600 287 H750 V314" class="line"/>
+  <path d="M600 287 H1050 V314" class="line"/>
+
+  <rect x="35" y="314" width="230" height="94" class="cafe"/>
+  <text x="150" y="346" text-anchor="middle" class="head">Cafe agent</text>
+  <text x="150" y="373" text-anchor="middle" class="body">Menu + order state</text>
+  <text x="150" y="394" text-anchor="middle" class="small">name / diet / special</text>
+  <rect x="35" y="468" width="230" height="105" class="card"/>
+  <text x="150" y="500" text-anchor="middle" class="head">Python function tools</text>
+  <text x="150" y="528" text-anchor="middle" class="body">save_preference</text>
+  <text x="150" y="551" text-anchor="middle" class="body">add_to_order · get_special</text>
+  <path d="M150 408 V468" class="line"/>
+
+  <rect x="335" y="314" width="230" height="94" class="mcp"/>
+  <text x="450" y="346" text-anchor="middle" class="head">MCP agent</text>
+  <text x="450" y="373" text-anchor="middle" class="body">GitHub + local sample files</text>
+  <text x="450" y="394" text-anchor="middle" class="small">requires authorized token</text>
+  <rect x="335" y="468" width="230" height="105" class="card"/>
+  <text x="450" y="500" text-anchor="middle" class="head">MCP servers</text>
+  <text x="450" y="528" text-anchor="middle" class="body">Filesystem (npx / stdio)</text>
+  <text x="450" y="551" text-anchor="middle" class="body">GitHub (remote HTTP)</text>
+  <path d="M450 408 V468" class="line"/>
+
+  <rect x="635" y="314" width="230" height="94" class="tavily"/>
+  <text x="750" y="346" text-anchor="middle" class="head">Tavily search agent</text>
+  <text x="750" y="373" text-anchor="middle" class="body">Current web information</text>
+  <text x="750" y="394" text-anchor="middle" class="small">search when useful</text>
+  <rect x="635" y="468" width="230" height="105" class="card"/>
+  <text x="750" y="500" text-anchor="middle" class="head">LangChain tool wrapper</text>
+  <text x="750" y="528" text-anchor="middle" class="body">TavilySearch</text>
+  <text x="750" y="551" text-anchor="middle" class="body">up to 5 general results</text>
+  <path d="M750 408 V468" class="line"/>
+
+  <rect x="935" y="314" width="230" height="94" class="clock"/>
+  <text x="1050" y="346" text-anchor="middle" class="head">World clock agent</text>
+  <text x="1050" y="373" text-anchor="middle" class="body">Place → IANA time zone</text>
+  <text x="1050" y="394" text-anchor="middle" class="small">local date, time, weekday</text>
+  <rect x="935" y="468" width="230" height="105" class="card"/>
+  <text x="1050" y="500" text-anchor="middle" class="head">Python zoneinfo</text>
+  <text x="1050" y="528" text-anchor="middle" class="body">get_current_time(timezone)</text>
+  <text x="1050" y="551" text-anchor="middle" class="body">explicit invalid-zone error</text>
+  <path d="M1050 408 V468" class="line"/>
+
+  <path d="M150 573 V632 H600" class="dash"/>
+  <path d="M450 573 V632 H600" class="dash"/>
+  <path d="M750 573 V632 H600" class="dash"/>
+  <path d="M1050 573 V632 H600" class="dash"/>
+  <path d="M600 632 V656" class="line"/>
+  <rect x="440" y="656" width="320" height="64" class="user"/>
+  <text x="600" y="684" text-anchor="middle" class="head">Response to the user</text>
+  <text x="600" y="705" text-anchor="middle" class="small">The chosen agent returns its result</text>
+</svg>
