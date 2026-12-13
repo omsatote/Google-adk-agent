@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title description">
+  <title id="title">World clock agent detailed workflow</title>
+  <desc id="description">The model maps a requested place to an IANA time-zone identifier and calls get_current_time. Python zoneinfo returns the local date, time, and weekday, or an invalid-time-zone error for the model to explain.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:27px;font-weight:700}.head{font-size:17px;font-weight:700}.body{font-size:14px}.small{font-size:12px;fill:#526176}
+      .box{stroke-width:2;rx:14}.user{fill:#e8f1ff;stroke:#8db4f5}.model{fill:#eef2ff;stroke:#818cf8}.tool{fill:#f0f9ff;stroke:#38bdf8}.success{fill:#f0fdf4;stroke:#4ade80}.error{fill:#fff7ed;stroke:#fb923c}
+      .line{fill:none;stroke:#64748b;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="450" fill="#f8fafc"/>
+  <text x="600" y="46" text-anchor="middle" class="title">World clock: place to local time</text>
+
+  <rect x="35" y="155" width="185" height="100" class="box user"/>
+  <text x="127" y="190" text-anchor="middle" class="head">User</text>
+  <text x="127" y="220" text-anchor="middle" class="body">“Time in Mumbai?”</text>
+  <path d="M220 205 H275" class="line"/>
+
+  <rect x="275" y="135" width="245" height="140" class="box model"/>
+  <text x="397" y="170" text-anchor="middle" class="head">ADK model</text>
+  <text x="397" y="200" text-anchor="middle" class="body">Map place to IANA zone</text>
+  <text x="397" y="231" text-anchor="middle" class="small">Mumbai → Asia/Kolkata</text>
+
+  <rect x="580" y="135" width="245" height="140" class="box tool"/>
+  <text x="702" y="170" text-anchor="middle" class="head">get_current_time</text>
+  <text x="702" y="200" text-anchor="middle" class="body">datetime.now(ZoneInfo(...))</text>
+  <text x="702" y="231" text-anchor="middle" class="small">Python standard-library zoneinfo</text>
+  <path d="M520 205 H580" class="line"/>
+
+  <path d="M825 185 H890 V105 H935" class="line"/>
+  <path d="M825 225 H890 V315 H935" class="line"/>
+  <text x="880" y="92" text-anchor="end" class="small">valid IANA zone</text>
+  <text x="880" y="337" text-anchor="end" class="small">ZoneInfoNotFoundError</text>
+
+  <rect x="935" y="55" width="230" height="115" class="box success"/>
+  <text x="1050" y="88" text-anchor="middle" class="head">Success result</text>
+  <text x="1050" y="118" text-anchor="middle" class="body">date · time · weekday</text>
+  <text x="1050" y="145" text-anchor="middle" class="small">formatted for requested zone</text>
+
+  <rect x="935" y="255" width="230" height="115" class="box error"/>
+  <text x="1050" y="288" text-anchor="middle" class="head">Error result</text>
+  <text x="1050" y="318" text-anchor="middle" class="body">status: error</text>
+  <text x="1050" y="345" text-anchor="middle" class="small">model explains and asks to clarify</text>
+
+  <path d="M1050 170 V400 H397 V275" class="line"/>
+  <path d="M1050 370 V400" fill="none" stroke="#64748b" stroke-width="2.5"/>
+  <text x="720" y="426" text-anchor="middle" class="small">The model turns the tool result into a concise reply; it does not guess the time</text>
+</svg>

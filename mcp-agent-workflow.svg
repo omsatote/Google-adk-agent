@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
+  <title id="title">MCP agent detailed workflow</title>
+  <desc id="description">The ADK agent discovers and calls tools from a local filesystem MCP server or remote GitHub MCP server. The local server is restricted to the sample files directory; GitHub authentication uses a token.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:27px;font-weight:700}.head{font-size:17px;font-weight:700}.body{font-size:14px}.small{font-size:12px;fill:#526176}
+      .box{stroke-width:2;rx:14}.user{fill:#e8f1ff;stroke:#8db4f5}.model{fill:#eef2ff;stroke:#818cf8}.local{fill:#f0fdf4;stroke:#4ade80}.remote{fill:#fff7ed;stroke:#fb923c}.note{fill:#f8fafc;stroke:#cbd5e1}
+      .line{fill:none;stroke:#64748b;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="520" fill="#f8fafc"/>
+  <text x="600" y="46" text-anchor="middle" class="title">MCP agent tool discovery and execution</text>
+  <rect x="35" y="190" width="180" height="90" class="box user"/>
+  <text x="125" y="222" text-anchor="middle" class="head">User</text>
+  <text x="125" y="250" text-anchor="middle" class="body">Request a file or</text>
+  <text x="125" y="270" text-anchor="middle" class="body">GitHub action</text>
+
+  <rect x="275" y="165" width="255" height="140" class="box model"/>
+  <text x="402" y="198" text-anchor="middle" class="head">ADK agent</text>
+  <text x="402" y="228" text-anchor="middle" class="body">McpToolset exposes</text>
+  <text x="402" y="250" text-anchor="middle" class="body">server tools to model</text>
+  <text x="402" y="279" text-anchor="middle" class="small">selects a matching tool</text>
+  <path d="M215 235 H275" class="line"/>
+
+  <rect x="610" y="75" width="255" height="150" class="box local"/>
+  <text x="737" y="108" text-anchor="middle" class="head">Filesystem MCP</text>
+  <text x="737" y="138" text-anchor="middle" class="body">npx starts local server</text>
+  <text x="737" y="161" text-anchor="middle" class="body">stdio connection</text>
+  <text x="737" y="192" text-anchor="middle" class="small">root: mcp_agent/files/</text>
+
+  <rect x="610" y="295" width="255" height="150" class="box remote"/>
+  <text x="737" y="328" text-anchor="middle" class="head">GitHub MCP</text>
+  <text x="737" y="358" text-anchor="middle" class="body">api.githubcopilot.com/mcp/</text>
+  <text x="737" y="381" text-anchor="middle" class="body">remote HTTP connection</text>
+  <text x="737" y="412" text-anchor="middle" class="small">Bearer token from GITHUB_TOKEN</text>
+
+  <path d="M530 205 C565 205 575 150 610 150" class="line"/>
+  <path d="M530 265 C565 265 575 370 610 370" class="line"/>
+
+  <rect x="945" y="95" width="220" height="112" class="box note"/>
+  <text x="1055" y="128" text-anchor="middle" class="head">Sample files</text>
+  <text x="1055" y="158" text-anchor="middle" class="body">Read/write only under</text>
+  <text x="1055" y="182" text-anchor="middle" class="small">the configured folder root</text>
+  <path d="M865 150 H945" class="line"/>
+
+  <rect x="945" y="315" width="220" height="112" class="box note"/>
+  <text x="1055" y="348" text-anchor="middle" class="head">GitHub resources</text>
+  <text x="1055" y="378" text-anchor="middle" class="body">Available tools depend on</text>
+  <text x="1055" y="402" text-anchor="middle" class="small">server and token permissions</text>
+  <path d="M865 370 H945" class="line"/>
+
+  <path d="M1055 207 V468 H402 V305" class="line"/>
+  <path d="M1055 427 V468" fill="none" stroke="#64748b" stroke-width="2.5"/>
+  <text x="690" y="495" text-anchor="middle" class="small">Tool result returns to the agent, which summarizes the outcome for the user</text>
+</svg>

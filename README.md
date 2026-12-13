@@ -27,6 +27,8 @@ The diagram shows each agent's separate request path. ADK sends the user's reque
 
 The menu is defined once in `cafe_agent/agent.py`; its text for the model is generated from that data.
 
+![Detailed cafe agent workflow](cafe-agent-workflow.svg)
+
 ### MCP agent
 
 1. The agent receives a request and can select an appropriate MCP tool.
@@ -36,11 +38,15 @@ The menu is defined once in `cafe_agent/agent.py`; its text for the model is gen
 
 The local filesystem boundary does not grant filesystem access outside `mcp_agent/files/`. GitHub operations depend on the token's permissions and the tools exposed by the remote MCP service.
 
+![Detailed MCP agent workflow](mcp-agent-workflow.svg)
+
 ### Tavily search agent
 
 1. The model receives the user request and decides whether live search is useful.
 2. If so, it calls the Tavily search tool (configured for up to five general results).
 3. The tool result is passed back to the model to form the response.
+
+![Detailed Tavily search workflow](tavily-agent-workflow.svg)
 
 ### World clock agent
 
@@ -48,6 +54,8 @@ The local filesystem boundary does not grant filesystem access outside `mcp_agen
 2. It calls `get_current_time` with that time zone.
 3. The function returns the local date, time, and weekday, or an explicit error if the time-zone name is invalid.
 4. The agent explains the result to the user.
+
+![Detailed world clock workflow](world-clock-agent-workflow.svg)
 
 ## Requirements
 
